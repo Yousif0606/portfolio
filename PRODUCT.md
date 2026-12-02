@@ -21,8 +21,8 @@ opens the resume or sends a message.
 Detail-obsessed builder who ships projects that matter.
 
 ## Operating Context
-A single page with numbered sections: About, Experience, Projects, Honours,
-Education, Contact. Visitors arrive from LinkedIn, GitHub, or a job
+A single page with numbered sections: About, Experience, Projects,
+Education, Honours, Contact. Visitors arrive from LinkedIn, GitHub, or a job
 application link, often on mobile.
 
 ## Capabilities and Constraints

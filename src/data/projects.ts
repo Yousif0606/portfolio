@@ -1,0 +1,62 @@
+// All projects. The first 3 with `featured: true` get large cards; the rest go in the smaller list (#10).
+
+export type ProjectStatus = 'in-progress' | 'completed'
+
+export type Project = {
+  id: string
+  title: string
+  // Shown as the project's Type, e.g. "Full-stack web app".
+  category: string
+  // Extra context such as team size or course.
+  context?: string
+  status: ProjectStatus
+  // Month the project was finished, shown after "Completed".
+  completed?: string
+  stack?: string[]
+  description: string
+  // Path under public/. Placeholders for now; replace the files, keep the names.
+  image?: string
+  featured: boolean
+  github?: string
+  demo?: string
+}
+
+export const projects: Project[] = [
+  {
+    id: 'football-insights',
+    title: 'Football Insights',
+    category: 'Full-stack web app',
+    status: 'in-progress',
+    stack: ['React', 'TypeScript', 'Python (FastAPI)', 'PostgreSQL'],
+    description:
+      'Full-stack app that pulls live match and team data from a football API, cached in PostgreSQL to keep the frontend fast. Typed REST endpoints serve team and player comparison views and season-form charts. Adding a stats-based team ranking layer, with match outcome prediction next.',
+    image: '/projects/football-insights.png',
+    featured: true,
+  },
+  {
+    id: 'campsite-reservation',
+    title: 'Campsite Reservation App',
+    category: 'Android app',
+    context: 'Team of 6 · CMPUT 301',
+    status: 'completed',
+    completed: 'Dec 2026',
+    stack: ['Kotlin', 'Jetpack Compose', 'Firebase Firestore', 'JUnit'],
+    description:
+      "Built real-time chat between campers and campsite owners (one private chat per booking), owner notifications for lottery waitlists with duplicate-send protection, and QR codes that deep-link into a campsite using ZXing. MVVM with unit-tested ViewModels and repositories. Reviewed teammates' PRs and caught a crash bug before merge.",
+    image: '/projects/campsite-reservation.png',
+    featured: true,
+  },
+  {
+    id: 'static-site-generator',
+    title: 'Static Site Generator',
+    category: 'Python tool',
+    status: 'completed',
+    completed: 'Jul 2026',
+    stack: ['Python', 'unittest'],
+    description:
+      'Markdown-to-HTML generator with a recursive-descent parser that builds a nested node tree in a single linear pass. Unit-tested including malformed input.',
+    image: '/projects/static-site-generator.png',
+    featured: true,
+    github: 'https://github.com/Yousif0606/Static-Blog',
+  },
+]
