@@ -22,3 +22,20 @@ There is no test runner set up yet.
 - TypeScript uses project references: `tsconfig.app.json` covers `src/`, `tsconfig.node.json` covers `vite.config.ts`.
 - `tsconfig.app.json` enables `verbatimModuleSyntax` (type-only imports must use `import type`), `erasableSyntaxOnly` (no `enum`, `namespace`, or constructor parameter properties), and `noUnusedLocals`/`noUnusedParameters` (unused code fails the build).
 - Static files in `public/` are served from the site root (e.g. `/favicon.svg`).
+
+## Content rules
+
+- Projects and experience live in data files (e.g. `src/data/projects.ts`, `src/data/experience.ts`), never hardcoded in components.
+- Projects have a `featured` flag. The top 3 featured get large showcase cards, the rest go in a smaller list.
+- Leave room for future entries (a "Freelance site creator" experience linking to its own page, a startup). Don't build them until asked.
+- Accuracy matters. Never invent projects, titles, dates or results.
+  - Football Insights (React, TypeScript, FastAPI, PostgreSQL) is in progress. Always label it that way.
+  - CraftHive: Technical Product Intern through MRU's Tech LiftOff program.
+  - UAIS Clip AI: Software Engineer (don't claim a lead title).
+
+## How to work with me
+
+- I'm learning. Explain what you changed and why in plain words.
+- Plan first and wait for my OK before editing files or running installs.
+- One issue per branch. Never commit, push or open PRs unless I ask.
+- Keep changes small.
