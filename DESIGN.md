@@ -202,6 +202,15 @@ A section label's entries read as a parcel's scan history: one row per entry, se
 - **Behavior:** Each row is a native button inside a heading, with aria-expanded and aria-controls, and its panel is a labelled region that is `inert` while closed. Rows open independently. Hover tints the row with 4% ink. The focus outline sits 4px inside the row. Reduced motion removes the transitions.
 - **Current roles:** "Present" is plain ink text. Yellow stays reserved for statuses.
 
+### Project Labels (featured projects)
+The Projects section is a heading-only label followed by one large label per featured project (the first 3 with `featured: true` in src/data/projects.ts), with 24px / 40px gaps.
+- **Layout:** from lg, two equal columns split by a 1px rule. The left column holds the screenshot, padded 20px / 32px, at 16:10 with object-fit cover and a 1px ink ring. The right column holds the content. Below lg the screenshot sits on top, above a 1px rule.
+- **Title row:** the project number (display 900, wdth 72%, clamp(2.5rem, 5vw, 3.5rem), decorative and hidden from screen readers) beside the h3 title (display 900, wdth 72%, clamp(1.75rem, 3.2vw, 2.25rem), uppercase, balanced). The number never sits above the title (the No-Eyebrow Rule).
+- **Body:** the description as prose (max 65ch), then field rows pinned to the bottom of the column: Type, Context (optional), Stack (items joined with " · ") and Status, with an 8.5rem caption column from sm.
+- **Status:** "In progress" uses the Status Sticker. Completed projects show "Completed · Mon YYYY" in plain ink.
+- **Links:** GitHub and Live demo appear only when the link exists, on a tear-off stub with notches. A lone link is primary. With both, GitHub is secondary and Live demo is primary. A project with no links has no stub.
+- **Placeholder screenshots:** text-only "Screenshot / <name> / Awaiting pickup" images in public/projects/, kept framed only by the ring, so a real screenshot dropped in under the same filename needs no code change.
+
 ### Navigation (routing slip and top bar)
 The nav lists only built sections (src/data/sections.ts), numbered by position as 01, 02 and so on. The current section comes from `useActiveSection`: the last section whose top has passed 35% down the viewport, or, when the page is scrolled to the bottom, the section whose nav link was just clicked (else the last section). Scrolling by wheel, touch or scroll keys ends the clicked link's say. It is printed in reverse (Thermal Ink fill, Label Stock text) and carries `aria-current="location"`. Yellow is never used for navigation.
 - **Routing slip (xl, 1280px and up):** a 15rem label in a second grid column beside the 64rem content column, sticky at 40px from the top. A "Route" caption sits over a 1.5px rule. Rows are 3rem display-face numbers (900, wdth 72%, 1.875rem) with mono names, separated by 1px rules. A tear-off stub holds a full-width primary Open resume button, so the resume stays one click away after About scrolls off.

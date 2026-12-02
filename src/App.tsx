@@ -4,6 +4,7 @@ import { useActiveSection } from './hooks/useActiveSection'
 import { About } from './sections/About'
 import { Education } from './sections/Education'
 import { Experience } from './sections/Experience'
+import { Projects } from './sections/Projects'
 
 const sectionIds = sections.map((s) => s.id)
 
@@ -17,6 +18,7 @@ function App() {
         <main className="flex flex-col gap-10 md:gap-16">
           <About />
           <Experience />
+          <Projects />
           <Education />
         </main>
         <RoutingSlip active={active} />

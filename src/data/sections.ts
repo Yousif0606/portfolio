@@ -1,6 +1,6 @@
 // Sections shown in the nav, in page order. Numbers come from position (01, 02, ...).
 // Only list sections that are built. Planned order once they exist:
-// About, Experience, Education, Projects, Honours, Contact.
+// About, Experience, Projects, Education, Honours, Contact.
 
 export type Section = {
   id: string
@@ -10,6 +10,7 @@ export type Section = {
 export const sections: Section[] = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
   { id: 'education', label: 'Education' },
 ]
 
