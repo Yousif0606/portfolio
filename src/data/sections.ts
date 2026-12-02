@@ -12,6 +12,8 @@ export const sections: Section[] = [
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
   { id: 'education', label: 'Education' },
+  { id: 'honours', label: 'Honours' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 export function sectionNumber(index: number) {
