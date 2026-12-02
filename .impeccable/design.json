@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T07:26:27+00:00",
+  "title": "Design System: Yousif Al-Anbaki Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "kraft": {
+        "role": "neutral",
+        "displayName": "Kraft",
+        "canonical": "oklch(66.5% 0.085 65.5)",
+        "tonalRamp": [
+          "#180600",
+          "#371e02",
+          "#5a3a17",
+          "#7f582f",
+          "#a57849",
+          "#c69c73",
+          "#e7c19d",
+          "#ffe8c8"
+        ]
+      },
+      "kraft-deep": {
+        "role": "neutral",
+        "displayName": "Kraft Deep",
+        "canonical": "oklch(53.3% 0.079 65.4)",
+        "tonalRamp": [
+          "#170700",
+          "#361f05",
+          "#583b1c",
+          "#7d5934",
+          "#a3794f",
+          "#c39d77",
+          "#e5c2a1",
+          "#ffe8cb"
+        ]
+      },
+      "kraft-ink": {
+        "role": "neutral",
+        "displayName": "Kraft Ink",
+        "canonical": "oklch(24.7% 0.031 67.6)",
+        "tonalRamp": [
+          "#100a04",
+          "#2c231a",
+          "#4b4034",
+          "#6c5e50",
+          "#8f7f6f",
+          "#b1a293",
+          "#d4c7b9",
+          "#f8ece0"
+        ]
+      },
+      "label": {
+        "role": "neutral",
+        "displayName": "Label Stock",
+        "canonical": "oklch(96.9% 0.005 106.5)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#252523",
+          "#424240",
+          "#61615e",
+          "#82827f",
+          "#a5a5a2",
+          "#c9c9c6",
+          "#efefec"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Thermal Ink",
+        "canonical": "oklch(19.1% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rule": {
+        "role": "primary",
+        "displayName": "Label Rule",
+        "canonical": "oklch(19.1% 0.000 89.9)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "priority": {
+        "role": "secondary",
+        "displayName": "Priority Yellow",
+        "canonical": "oklch(89.8% 0.179 103.9)",
+        "tonalRamp": [
+          "#130900",
+          "#302400",
+          "#504200",
+          "#726200",
+          "#968400",
+          "#b6a800",
+          "#d8cd5a",
+          "#fbf394"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Names and section codes in huge condensed caps (Archivo, wdth 72%, 900)."
+      },
+      "body": {
+        "displayName": "Value",
+        "purpose": "Every field value on a label, tabular numerals, one shared mono size."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Field names: same size and ink as the value, widened to wdth 112.5% and uppercased."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button text and the status sticker (600, uppercase, 0.025em)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "drop-shadow-label",
+        "value": "drop-shadow(4px 6px 5px rgb(43 30 16 / 0.38))",
+        "purpose": "A label resting on kraft, applied as a filter so it follows the die-cut notches."
+      },
+      {
+        "name": "sticker",
+        "value": "2px 3px 3px -1px rgb(20 20 20 / 0.35)",
+        "purpose": "Buttons and the status sticker at rest."
+      },
+      {
+        "name": "sticker-lifted",
+        "value": "4px 6px 8px -2px rgb(20 20 20 / 0.35)",
+        "purpose": "Hovered button, with a -1px/-2px translate."
+      },
+      {
+        "name": "sticker-pressed",
+        "value": "0 1px 1px 0 rgb(20 20 20 / 0.3)",
+        "purpose": "Pressed button, with a 1px/1px translate."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-peel",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Sticker peel on hover (200ms) and press (75ms); removed under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink sticker for the one key action on a label, such as Open resume.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Open resume</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;font-family:\"Martian Mono Variable\", \"Martian Mono\", ui-monospace, monospace;font-size:0.875rem;line-height:1.43;font-weight:600;text-transform:uppercase;letter-spacing:0.025em;font-stretch:100%;text-decoration:none;border:0;border-radius:0;cursor:pointer;user-select:none;box-shadow:var(--shadow-sticker,2px 3px 3px -1px rgb(20 20 20 / 0.35));transition:translate 200ms var(--ease-peel,cubic-bezier(0.16,1,0.3,1)),box-shadow 200ms var(--ease-peel,cubic-bezier(0.16,1,0.3,1)),background-color 200ms var(--ease-peel,cubic-bezier(0.16,1,0.3,1));}.ds-btn:hover{translate:-1px -2px;box-shadow:var(--shadow-sticker-lifted,4px 6px 8px -2px rgb(20 20 20 / 0.35));}.ds-btn:active{translate:1px 1px;box-shadow:var(--shadow-sticker-pressed,0 1px 1px 0 rgb(20 20 20 / 0.3));transition-duration:75ms;}.ds-btn:focus-visible{outline:2px solid var(--color-ink,#141414);outline-offset:3px;}@media (prefers-reduced-motion: reduce){.ds-btn{transition:none;}}.ds-btn-primary{background:var(--color-ink,#141414);color:var(--color-label,#f5f5f1);}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Paper sticker with an inset ink ring for supporting links such as GitHub.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">GitHub</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;font-family:\"Martian Mono Variable\", \"Martian Mono\", ui-monospace, monospace;font-size:0.875rem;line-height:1.43;font-weight:600;text-transform:uppercase;letter-spacing:0.025em;font-stretch:100%;text-decoration:none;border:0;border-radius:0;cursor:pointer;user-select:none;box-shadow:var(--shadow-sticker,2px 3px 3px -1px rgb(20 20 20 / 0.35));transition:translate 200ms var(--ease-peel,cubic-bezier(0.16,1,0.3,1)),box-shadow 200ms var(--ease-peel,cubic-bezier(0.16,1,0.3,1)),background-color 200ms var(--ease-peel,cubic-bezier(0.16,1,0.3,1));}.ds-btn:hover{translate:-1px -2px;box-shadow:var(--shadow-sticker-lifted,4px 6px 8px -2px rgb(20 20 20 / 0.35));}.ds-btn:active{translate:1px 1px;box-shadow:var(--shadow-sticker-pressed,0 1px 1px 0 rgb(20 20 20 / 0.3));transition-duration:75ms;}.ds-btn:focus-visible{outline:2px solid var(--color-ink,#141414);outline-offset:3px;}@media (prefers-reduced-motion: reduce){.ds-btn{transition:none;}}.ds-btn-secondary{background:var(--color-label,#f5f5f1);color:var(--color-ink,#141414);box-shadow:inset 0 0 0 1.5px var(--color-ink,#141414),var(--shadow-sticker,2px 3px 3px -1px rgb(20 20 20 / 0.35));}.ds-btn-secondary:hover{box-shadow:inset 0 0 0 1.5px var(--color-ink,#141414),var(--shadow-sticker-lifted,4px 6px 8px -2px rgb(20 20 20 / 0.35));}.ds-btn-secondary:active{box-shadow:inset 0 0 0 1.5px var(--color-ink,#141414),var(--shadow-sticker-pressed,0 1px 1px 0 rgb(20 20 20 / 0.3));}"
+    },
+    {
+      "name": "Status Sticker",
+      "kind": "chip",
+      "refersTo": "status-sticker",
+      "description": "Priority-yellow sticker, used only for the active or in-progress state.",
+      "html": "<span class=\"ds-sticker\">In progress</span>",
+      "css": ".ds-sticker{display:inline-block;rotate:-1deg;background:var(--color-priority,#f2e230);color:var(--color-ink,#141414);padding:4px 10px;font-family:\"Martian Mono Variable\", \"Martian Mono\", ui-monospace, monospace;font-size:0.875rem;line-height:1.43;font-weight:600;text-transform:uppercase;box-shadow:var(--shadow-sticker,2px 3px 3px -1px rgb(20 20 20 / 0.35));}"
+    },
+    {
+      "name": "Label with Field Rows",
+      "kind": "card",
+      "refersTo": "label-surface",
+      "description": "White thermal label on kraft: display line, rule, then caption/value field rows on one mono size.",
+      "html": "<div class=\"ds-ground\"><article class=\"ds-label\"><h2 class=\"ds-display\">Football Insights</h2><dl class=\"ds-fields\"><dt>Stack</dt><dd>React, TypeScript, FastAPI, PostgreSQL</dd><dt>Status</dt><dd><span class=\"ds-sticker\">In progress</span></dd></dl></article></div>",
+      "css": ".ds-ground{background-color:var(--color-kraft,#b8895a);background-image:repeating-linear-gradient(90deg,rgb(140 99 57 / 0) 0,rgb(140 99 57 / 0.12) 13px,rgb(140 99 57 / 0) 26px);padding:24px 16px;}.ds-label{background:var(--color-label,#f5f5f1);color:var(--color-ink,#141414);filter:drop-shadow(var(--drop-shadow-label,4px 6px 5px rgb(43 30 16 / 0.38)));border-radius:0;}.ds-display{margin:0;padding:24px 20px 32px;font-family:\"Archivo Variable\",\"Archivo\",ui-sans-serif,system-ui,sans-serif;font-size:clamp(2rem,8vw,3.5rem);font-weight:900;line-height:0.88;letter-spacing:-0.02em;font-stretch:72%;text-transform:uppercase;border-bottom:1.5px solid var(--color-rule,#141414);}.ds-fields{display:grid;grid-template-columns:13rem 1fr;margin:0;font-family:\"Martian Mono Variable\", \"Martian Mono\", ui-monospace, monospace;font-size:0.875rem;line-height:1.43;font-variant-numeric:tabular-nums;}.ds-fields dt{padding:16px 20px;text-transform:uppercase;font-stretch:112.5%;}.ds-fields dd{margin:0;padding:16px 20px 16px 0;}.ds-fields dt+dd~dt,.ds-fields dt+dd~dt+dd{border-top:1px solid var(--color-rule,#141414);}.ds-sticker{display:inline-block;rotate:-1deg;background:var(--color-priority,#f2e230);padding:4px 10px;font-weight:600;text-transform:uppercase;box-shadow:var(--shadow-sticker,2px 3px 3px -1px rgb(20 20 20 / 0.35));}"
+    },
+    {
+      "name": "Tear-off Stub",
+      "kind": "custom",
+      "refersTo": "label-surface",
+      "description": "Action strip at a label's foot: dashed perforation with masked die-cut notches the ground shows through, buttons right-aligned.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-label\"><div class=\"ds-body\"><p class=\"ds-line\">Software developer</p></div><div class=\"ds-stub\"><button class=\"ds-btn ds-btn-primary\">Open resume</button></div></div></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;font-family:\"Martian Mono Variable\", \"Martian Mono\", ui-monospace, monospace;font-size:0.875rem;line-height:1.43;font-weight:600;text-transform:uppercase;letter-spacing:0.025em;font-stretch:100%;text-decoration:none;border:0;border-radius:0;cursor:pointer;user-select:none;box-shadow:var(--shadow-sticker,2px 3px 3px -1px rgb(20 20 20 / 0.35));transition:translate 200ms var(--ease-peel,cubic-bezier(0.16,1,0.3,1)),box-shadow 200ms var(--ease-peel,cubic-bezier(0.16,1,0.3,1)),background-color 200ms var(--ease-peel,cubic-bezier(0.16,1,0.3,1));}.ds-btn:hover{translate:-1px -2px;box-shadow:var(--shadow-sticker-lifted,4px 6px 8px -2px rgb(20 20 20 / 0.35));}.ds-btn:active{translate:1px 1px;box-shadow:var(--shadow-sticker-pressed,0 1px 1px 0 rgb(20 20 20 / 0.3));transition-duration:75ms;}.ds-btn:focus-visible{outline:2px solid var(--color-ink,#141414);outline-offset:3px;}@media (prefers-reduced-motion: reduce){.ds-btn{transition:none;}}.ds-btn-primary{background:var(--color-ink,#141414);color:var(--color-label,#f5f5f1);}.ds-ground{background-color:var(--color-kraft,#b8895a);background-image:repeating-linear-gradient(90deg,rgb(140 99 57 / 0) 0,rgb(140 99 57 / 0.12) 13px,rgb(140 99 57 / 0) 26px);padding:24px 16px;}.ds-label{filter:drop-shadow(var(--drop-shadow-label,4px 6px 5px rgb(43 30 16 / 0.38)));}.ds-body,.ds-stub{background:var(--color-label,#f5f5f1);}.ds-body{padding:20px;mask:radial-gradient(circle at 0 100%,#0000 8px,#000 8.5px) left / 51% 100% no-repeat,radial-gradient(circle at 100% 100%,#0000 8px,#000 8.5px) right / 51% 100% no-repeat;}.ds-line{margin:0;font-family:\"Martian Mono Variable\", \"Martian Mono\", ui-monospace, monospace;font-size:0.875rem;color:var(--color-ink,#141414);}.ds-stub{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;padding:20px;border-top:1.5px dashed var(--color-rule,#141414);mask:radial-gradient(circle at 0 0,#0000 8px,#000 8.5px) left / 51% 100% no-repeat,radial-gradient(circle at 100% 0,#0000 8px,#000 8.5px) right / 51% 100% no-repeat;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Waybill",
+    "overview": "The page is a shipping box. Corrugated kraft is the ground, and every piece of content is a white thermal-print label stuck onto it: black thermal ink, hairline rules between fields, field captions in a widened mono, and a name printed the way courier service codes are printed, in huge condensed heavy caps. The site reads like a parcel's paperwork because the claim it makes is the same one a waybill makes: every field is real, and the status is true.\n\nDensity is label density. Fields sit in a strict two-column caption/value grid on one mono character size; hierarchy comes from width, weight and case, not from a ramp of sizes. Colour is almost entirely kraft, paper white and black ink. One fluorescent priority-yellow sticker exists, and it means one thing: this is active or in progress.\n\nDepth is physical and quiet. Labels lift off the kraft with a tight paper drop shadow that has a real offset and a small blur and follows every die-cut edge; stickers sit a little proud of the label and peel up under the pointer. Nothing is a brutalist block shadow, nothing is rounded except the die-cut notches of the tear-off stub, and nothing glows.",
+    "keyCharacteristics": [
+      "Corrugated kraft ground with soft vertical flutes; white labels as the only content surfaces.",
+      "One condensed heavy display face (Archivo, wdth 72%, weight 900) for names and section codes.",
+      "One mono (Martian Mono) for every data field, caption and action, all at the same size.",
+      "Captions are distinguished by width (wdth 112.5%) and uppercase, never by a lighter colour or smaller size.",
+      "Priority yellow marks the active or in-progress state and nothing else.",
+      "Square corners throughout; paper shadows with offset plus blur; perforated tear-off stub for actions, with real die-cut notches the ground shows through."
+    ],
+    "rules": [
+      {
+        "name": "The Priority Sticker Rule",
+        "body": "Priority yellow marks the active or in-progress state only (for example \"In progress\" on Football Insights or the site itself). The text-selection highlight is the one other use. It is never a decorative accent, a hover colour, or a section fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Ink Rule",
+        "body": "Label text is a single ink (#141414). There is no muted or grey text tier; captions use the same ink as their values and step back through width and case instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same-Size Caption Rule",
+        "body": "A caption is set at exactly its value's size and ink, widened to wdth 112.5% and uppercased. Never shrink it, grey it, or space it out with letter-spacing to make it a caption.",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Eyebrow Rule",
+        "body": "Nothing sits above a display heading: no kicker, eyebrow, overline or numbered tag. The display line starts the label.",
+        "section": "typography"
+      },
+      {
+        "name": "The Shared Grid Rule",
+        "body": "All data fields share the one mono size. New hierarchy within a label comes from the display face or from width and weight, not from new mono sizes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Shadow Rule",
+        "body": "Every shadow has both an offset and a blur. A zero-blur offset block is a different, brutalist world and does not belong here.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Shadow Follows the Cut Rule",
+        "body": "A label that carries cutouts takes its lift as a drop-shadow filter, not a box-shadow, so the shadow traces the die-cut edge and the ground stays visible through the notches.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every content block on a white label (#f5f5f1) sitting on the kraft ground, with the label lift as a drop-shadow filter.",
+      "Do set captions in the value's own size and ink, widened to wdth 112.5% and uppercased.",
+      "Do reserve Priority Yellow (#f2e230) for the active or in-progress state; the selection highlight is the only other use.",
+      "Do give every shadow an offset and a blur, and let buttons lift on hover and flatten on press.",
+      "Do keep corners square; the stub's die-cut notches are the only round shapes, and they are cut out with masks so the ground shows through.",
+      "Do drop transitions under prefers-reduced-motion while keeping the end states."
+    ],
+    "donts": [
+      "Don't add a muted or grey text tier; label text is one ink (#141414).",
+      "Don't put an eyebrow, kicker or overline above a display heading.",
+      "Don't use zero-blur offset block shadows.",
+      "Don't introduce new mono sizes for hierarchy inside a label.",
+      "Don't use Priority Yellow as a decorative accent, hover colour or section fill.",
+      "Don't add gradients beyond the kraft ground's corrugation flutes (the notch masks are cut geometry, not visible gradients).",
+      "Don't fake a notch with a kraft-coloured disc; it breaks the flutes and the shadow."
+    ]
+  }
+}
