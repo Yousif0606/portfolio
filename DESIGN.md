@@ -227,6 +227,17 @@ A custom cursor (src/components/Cursor.tsx) replaces the system arrow on devices
 - **Text fields:** while it's on, `html.custom-cursor` hides the system cursor everywhere except inputs, text areas, selects and contenteditable. Over those the whole effect hides and the normal text cursor returns. The rule is unlayered so it beats `cursor-pointer` utilities.
 - **Accessibility:** decorative only: `aria-hidden` and `pointer-events: none`.
 
+### Contact Form
+The form (src/components/ContactForm.tsx) sits inside the Contact label under the Email row and sends straight to Formspree (`profile.formEndpoint`) with `Accept: application/json`. There is no backend.
+- **Rows:** Name, Email and Message, each a field row on the shared 13rem + 24px grid with a 1px rule above. The mono caption is the field's `<label>`.
+- **Boxes:** square, 1.5px ink border, Label Stock fill, 16px Archivo text (so iOS doesn't zoom), 12px by 10px padding. Message has 5 rows and resizes vertically. Boxes carry `scroll-mt-24` (`xl:scroll-mt-10`) so focus never lands under the top bar.
+- **Validation:** custom on submit (`noValidate`). All three fields are required and the email is format-checked. An invalid box thickens its border to 2.5px and gets `aria-invalid` plus an `aria-describedby` message (Archivo 600, 0.875rem, plain ink) underneath. Focus jumps to the first problem. Each error clears as soon as its field is fixed.
+- **Send row:** below a 1px rule, a status line (`role="status"`, `aria-live="polite"`, aligned to the field column) and a primary **Send message** button on the right. While sending, the button reads "Sending…" and is disabled.
+- **Success:** the form clears, and a Status Sticker reading **Sent** sits beside "Thanks, your message is on its way. I'll reply by email."
+- **Failure:** the typed text stays. The line gives Formspree's error, or a connection message, plus the email address as a fallback `mailto:` link.
+- **Spam:** a hidden `_gotcha` honeypot field.
+- **Socials:** LinkedIn and GitHub stay on the label's tear-off stub, below the form.
+
 ### Navigation (routing slip and top bar)
 The nav lists only built sections (src/data/sections.ts), numbered by position as 01, 02 and so on. The current section comes from `useActiveSection`: the last section whose top has passed 35% down the viewport, or, when the page is scrolled to the bottom, the section whose nav link was just clicked (else the last section). Scrolling by wheel, touch or scroll keys ends the clicked link's say. It is printed in reverse (Thermal Ink fill, Label Stock text) and carries `aria-current="location"`. Yellow is never used for navigation.
 - **Routing slip (xl, 1280px and up):** a 15rem label in a second grid column beside the 64rem content column, sticky at 40px from the top. A "Route" caption sits over a 1.5px rule. Rows are 3rem display-face numbers (900, wdth 72%, 1.875rem) with mono names, separated by 1px rules. A tear-off stub holds a full-width primary Open resume button, so the resume stays one click away after About scrolls off.
