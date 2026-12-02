@@ -1,0 +1,30 @@
+// Who I am and where to find me. About and Contact both read from here.
+
+export type Profile = {
+  name: string
+  // Shown huge at the top of the page. Placeholder until the real copy is ready.
+  intro: string
+  role: string
+  status: string
+  photo: string
+  resume: string
+  links: {
+    linkedin: string
+    github: string
+  }
+}
+
+export const profile: Profile = {
+  name: 'Yousif Al-Anbaki',
+  intro: 'Placeholder intro line, real copy coming soon',
+  role: 'Software developer · CS & AI student, University of Alberta',
+  status: 'Open to SWE internships',
+  // Placeholder image; replace public/profile.jpg with the real photo (square crop works best).
+  photo: '/profile.jpg',
+  // Placeholder PDF; replace public/resume.pdf with the real one (no phone number).
+  resume: '/resume.pdf',
+  links: {
+    linkedin: 'https://www.linkedin.com/in/yousifalanbaki/',
+    github: 'https://github.com/Yousif0606',
+  },
+}

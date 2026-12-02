@@ -19,7 +19,7 @@ OWN-WORLD: Corrugated kraft is the page ground. White thermal-print labels sit o
 
 STORY: The visitor sees one shipped builder at once, reads each project's status and stack like a waybill, trusts it because every field is real, and tears off the Resume.
 
-FIRST VIEWPORT: Kraft fills the viewport. One large white label takes about two-thirds of the width on desktop and the full width on mobile, with a 16px gutter. On it: the name in huge condensed caps, the service line (role) and a rule. The Resume action is the primary button on a perforated tear-off stub at the bottom-right. No caption sits above the name (the eyebrow ban). Nav runs as routing codes along the top edge.
+FIRST VIEWPORT: Kraft fills the viewport. One large white label takes about two-thirds of the width on desktop and the full width on mobile, with a 16px gutter. On it: an intro line in huge condensed caps, a rule, then a profile block with a square ID photo, the name at a smaller display size (the page h1), and Service and Status fields (the status on the priority sticker). The Resume action is the primary button on a perforated tear-off stub at the bottom-right. No caption sits above the intro line (the eyebrow ban). The name never takes the huge type. Nav runs as routing codes along the top edge.
 
 FORM: grounded candidate 3 of 7 (courier waybill). seed:d7fba8e80c91bc9e
 Raises: whole label units, never fractional (from azulejo). Missing data prints as an "Awaiting pickup" label (from vhs). One identical label format repeats as each section's ruler (from vu). All data fields share one mono character grid (from ascii).
