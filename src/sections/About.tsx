@@ -50,15 +50,16 @@ export function About() {
           </div>
         </div>
 
-        <div className="flex flex-wrap justify-end gap-3 border-t-[1.5px] border-dashed border-rule bg-label px-5 py-5 notch-top md:px-10">
+        {/* Phones: Resume first and full width, LinkedIn and GitHub side by side under it. Wider: one row, Resume last. */}
+        <div className="grid grid-cols-2 gap-3 border-t-[1.5px] border-dashed border-rule bg-label px-5 py-5 notch-top sm:flex sm:flex-wrap sm:justify-end md:px-10">
+          <Button href={profile.resume} external className="col-span-2 sm:order-last">
+            Open resume
+          </Button>
           <Button variant="secondary" href={profile.links.linkedin} external>
             LinkedIn
           </Button>
           <Button variant="secondary" href={profile.links.github} external>
             GitHub
-          </Button>
-          <Button href={profile.resume} external>
-            Open resume
           </Button>
         </div>
       </article>

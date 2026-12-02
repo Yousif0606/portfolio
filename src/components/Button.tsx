@@ -39,7 +39,7 @@ const base =
 
 const sizes: Record<Size, string> = {
   md: 'px-5 py-3',
-  sm: 'px-3 py-2',
+  sm: 'min-h-11 px-3 py-2',
 }
 
 const variants: Record<Variant, string> = {

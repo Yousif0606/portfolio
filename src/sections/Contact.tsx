@@ -20,7 +20,7 @@ export function Contact() {
             <dd>
               <a
                 href={`mailto:${profile.email}`}
-                className="text-[clamp(1.25rem,3vw,2rem)] leading-tight font-bold [overflow-wrap:anywhere] underline decoration-2 underline-offset-[0.18em] hover:decoration-[3px]"
+                className="-my-2.5 inline-block py-2.5 text-[clamp(1.25rem,3vw,2rem)] leading-tight font-bold [overflow-wrap:anywhere] underline decoration-2 underline-offset-[0.18em] hover:decoration-[3px]"
               >
                 {profile.email}
               </a>
@@ -30,7 +30,7 @@ export function Contact() {
           <ContactForm />
         </div>
 
-        <div className="flex flex-wrap justify-end gap-3 border-t-[1.5px] border-dashed border-rule bg-label px-5 py-5 notch-top md:px-10">
+        <div className="grid grid-cols-2 gap-3 border-t-[1.5px] border-dashed border-rule bg-label px-5 py-5 notch-top sm:flex sm:flex-wrap sm:justify-end md:px-10">
           <Button variant="secondary" href={profile.links.linkedin} external>
             LinkedIn
           </Button>
