@@ -1,0 +1,24 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Personal portfolio site: Vite 8 + React 19 + TypeScript 7 + Tailwind CSS v4. Requires Node 20.19+ or 22.12+. Work is tracked in GitHub issues and done on per-issue branches (e.g. `1-setup-vite`).
+
+## Commands
+
+- `npm run dev` — dev server at http://localhost:5173
+- `npm run build` — `tsc -b` type-check, then production build to `dist/`. A type error fails the build.
+- `npm run lint` — oxlint (config in `.oxlintrc.json`; not ESLint)
+- `npm run preview` — serve the built `dist/`
+
+There is no test runner set up yet.
+
+## Architecture notes
+
+- Entry: `index.html` → `src/main.tsx` (imports `src/index.css`, renders `<App />` in StrictMode) → `src/App.tsx`.
+- Tailwind v4 is wired via the `@tailwindcss/vite` plugin in `vite.config.ts`. There is no `tailwind.config.js` or PostCSS config; `src/index.css` is just `@import "tailwindcss";`. Theme customization goes in CSS with `@theme`, not a JS config.
+- TypeScript uses project references: `tsconfig.app.json` covers `src/`, `tsconfig.node.json` covers `vite.config.ts`.
+- `tsconfig.app.json` enables `verbatimModuleSyntax` (type-only imports must use `import type`), `erasableSyntaxOnly` (no `enum`, `namespace`, or constructor parameter properties), and `noUnusedLocals`/`noUnusedParameters` (unused code fails the build).
+- Static files in `public/` are served from the site root (e.g. `/favicon.svg`).
