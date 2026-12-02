@@ -12,8 +12,9 @@ Personal portfolio site: Vite 8 + React 19 + TypeScript 7 + Tailwind CSS v4. Req
 - `npm run build` — `tsc -b` type-check, then production build to `dist/`. A type error fails the build.
 - `npm run lint` — oxlint (config in `.oxlintrc.json`; not ESLint)
 - `npm run preview` — serve the built `dist/`
+- `npm test` — Vitest + React Testing Library, run once (`npm run test:watch` to re-run on save)
 
-There is no test runner set up yet.
+CI (`.github/workflows/ci.yml`) runs lint, tests and build on every PR. Vercel builds with `npm test && npm run build` (`vercel.json`), so a failing test blocks the deploy.
 
 ## Architecture notes
 
