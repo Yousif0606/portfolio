@@ -79,7 +79,7 @@ components:
 
 **Creative North Star: "The Waybill"**
 
-The page is a shipping box. Corrugated kraft is the ground, and every piece of content is a white thermal-print label stuck onto it: black thermal ink, hairline rules between fields, field captions in a widened mono, and a name printed the way courier service codes are printed, in huge condensed heavy caps. The site reads like a parcel's paperwork because the claim it makes is the same one a waybill makes: every field is real, and the status is true.
+The page is a shipping box. Corrugated kraft is the ground, and every piece of content is a white thermal-print label stuck onto it: black thermal ink, hairline rules between fields, field captions in a widened mono, and an intro line printed the way courier service codes are printed, in huge condensed heavy caps. The name sits smaller, in the profile block beside an ID-style photo, so it never dominates the page. The site reads like a parcel's paperwork because the claim it makes is the same one a waybill makes: every field is real, and the status is true.
 
 Density is label density. Fields sit in a strict two-column caption/value grid on one mono character size; hierarchy comes from width, weight and case, not from a ramp of sizes. Colour is almost entirely kraft, paper white and black ink. One fluorescent priority-yellow sticker exists, and it means one thing: this is active or in progress.
 
@@ -124,7 +124,8 @@ A cardboard-and-paper palette: warm kraft ground, near-white label stock, flat b
 **Character:** A courier service code against a thermal printer's field grid. The condensed heavy grotesque shouts one thing per label; the mono records everything else on a single shared character grid.
 
 ### Hierarchy
-- **Display** (900, clamp(3rem, 11vw, 6rem), line-height 0.88, -0.02em, wdth 72%, uppercase, word-spacing 0.08em, balanced): The name on the main label; later, section codes. Wrap long compound names as one unit (no break inside "Al-Anbaki").
+- **Display** (900, clamp(2.75rem, 9vw, 6rem), line-height 0.88, -0.02em, wdth 72%, uppercase, word-spacing 0.08em, balanced): The intro line at the top of the main label; later, section codes. Never the name. Wrap long compound names as one unit (no break inside "Al-Anbaki").
+- **Name** (900, clamp(1.75rem, 4vw, 2.5rem), line-height 1, -0.01em, wdth 72%, uppercase): The page h1, in the profile block beside the photo. Smaller than the intro line by design.
 - **Body / Value** (400, 0.875rem, line-height 1.43, tabular numerals, wdth 100%): Every field value on a label: role, stack, dates, statuses.
 - **Caption** (400, 0.875rem, line-height 1.43, wdth 112.5%, uppercase): The field name to the left of (or above, on mobile) its value. Same size and ink as the value.
 - **Label** (600, 0.875rem, 0.025em tracking, wdth 100%, uppercase): Button text and the status sticker.
