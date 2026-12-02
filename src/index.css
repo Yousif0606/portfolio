@@ -13,6 +13,9 @@
   --color-rule: #141414;
   --color-priority: #f2e230;
 
+  /* Cursor only: warm gold ring, dot and trail. */
+  --color-cursor: #dca543;
+
   --font-display: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Martian Mono Variable", "Martian Mono", ui-monospace, monospace;
 
@@ -37,6 +40,17 @@
   mask:
     radial-gradient(circle at 0 0, #0000 8px, #000 8.5px) left / 51% 100% no-repeat,
     radial-gradient(circle at 100% 0, #0000 8px, #000 8.5px) right / 51% 100% no-repeat;
+}
+
+/* Custom cursor (src/components/Cursor.tsx) hides the normal one, except over text fields.
+   Unlayered on purpose, so it beats utilities like cursor-pointer. */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none;
+}
+
+html.custom-cursor :is(input, textarea, select, [contenteditable="true"]) {
+  cursor: auto;
 }
 
 @layer base {
