@@ -83,7 +83,7 @@ The page is a shipping box. Corrugated kraft is the ground, and every piece of c
 
 Density is label density. Fields sit in a strict two-column caption/value grid on one mono character size; hierarchy comes from width, weight and case, not from a ramp of sizes. Colour is almost entirely kraft, paper white and black ink. One fluorescent priority-yellow sticker exists, and it means one thing: this is active or in progress.
 
-Depth is physical and quiet. Labels lift off the kraft with a tight paper drop shadow that has a real offset and a small blur and follows every die-cut edge; stickers sit a little proud of the label and peel up under the pointer. Nothing is a brutalist block shadow, nothing is rounded except the die-cut notches of the tear-off stub, and nothing glows.
+Depth is physical and quiet. Labels lift off the kraft with a tight paper drop shadow that has a real offset and a small blur and follows every die-cut edge; stickers sit a little proud of the label and peel up under the pointer. Nothing is a brutalist block shadow, nothing is rounded except the die-cut notches of the tear-off stub (and the cursor), and nothing glows except the cursor.
 
 **Key Characteristics:**
 - Corrugated kraft ground with soft vertical flutes; white labels as the only content surfaces.
@@ -216,6 +216,16 @@ A section label with static (non-opening) rows on the tracking-row grid. From md
 
 ### Contact (closing label)
 The page's last label reads as a return address. "Let's talk" is set at the Section heading size, like every other section. Below a 1.5px rule, one field row on the shared 13rem + 24px grid holds an "Email" caption and the address as a `mailto:` link (Archivo 700, clamp(1.25rem, 3vw, 2rem), 2px underline at 0.18em offset that thickens to 3px on hover, wrapping anywhere on narrow screens). A tear-off stub holds secondary LinkedIn and GitHub buttons. Those links come from src/data/profile.ts, the same source as About. There is never a phone number.
+
+### Cursor
+A custom cursor (src/components/Cursor.tsx) replaces the system arrow on devices with a fine, hovering pointer. It is the one place the page uses glow and its own colour: Cursor Gold (`--color-cursor`, #dca543), chosen by the owner and used for nothing else.
+- **Dot:** a 6px solid gold circle that sits exactly on the pointer.
+- **Ring:** a 28px circle with a 1.5px border in gold at 55% opacity and a soft 10px gold glow at 35%. It trails the dot, closing 20% of the gap each frame.
+- **Trail:** tiny gold particles drawn on one canvas. One drops every 12px of travel, up to 14 at a time. Each starts at a 1.6px radius and 35% opacity and fades out over 260ms. The canvas only redraws while the ring is catching up or particles are alive.
+- **Over anything clickable** (links, buttons, accordion rows, `[role=button]`): the ring grows to 44px, its border drops to 30% and its glow softens. **Pressed:** the ring scales to 90%.
+- **Off:** without `(hover: hover) and (pointer: fine)` or under `prefers-reduced-motion: reduce`, nothing renders and the system cursor shows. Both are re-checked live. It's hidden until the first move and when the pointer leaves the window.
+- **Text fields:** while it's on, `html.custom-cursor` hides the system cursor everywhere except inputs, text areas, selects and contenteditable. Over those the whole effect hides and the normal text cursor returns. The rule is unlayered so it beats `cursor-pointer` utilities.
+- **Accessibility:** decorative only: `aria-hidden` and `pointer-events: none`.
 
 ### Navigation (routing slip and top bar)
 The nav lists only built sections (src/data/sections.ts), numbered by position as 01, 02 and so on. The current section comes from `useActiveSection`: the last section whose top has passed 35% down the viewport, or, when the page is scrolled to the bottom, the section whose nav link was just clicked (else the last section). Scrolling by wheel, touch or scroll keys ends the clicked link's say. It is printed in reverse (Thermal Ink fill, Label Stock text) and carries `aria-current="location"`. Yellow is never used for navigation.
