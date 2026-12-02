@@ -155,3 +155,8 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Impeccable working files (local only)
+.impeccable/review/
+.impeccable/questions/
+.impeccable/hook.cache.json
