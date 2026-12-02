@@ -10,6 +10,7 @@ export type Section = {
 export const sections: Section[] = [
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
 ]
 
 export function sectionNumber(index: number) {
