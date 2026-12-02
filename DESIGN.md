@@ -126,6 +126,9 @@ A cardboard-and-paper palette: warm kraft ground, near-white label stock, flat b
 ### Hierarchy
 - **Display** (900, clamp(2.75rem, 9vw, 6rem), line-height 0.88, -0.02em, wdth 72%, uppercase, word-spacing 0.08em, balanced): The intro line at the top of the main label; later, section codes. Never the name. Wrap long compound names as one unit (no break inside "Al-Anbaki").
 - **Name** (900, clamp(1.75rem, 4vw, 2.5rem), line-height 1, -0.01em, wdth 72%, uppercase): The page h1, in the profile block beside the photo. Smaller than the intro line by design.
+- **Section heading** (900, clamp(2.25rem, 5vw, 3.5rem), line-height 0.9, -0.02em, wdth 72%, uppercase): The h2 that opens each section label (e.g. Experience). Bigger than the name, smaller than the intro line.
+- **Row title** (Archivo 700, 1.125rem, snug): A role or item title in a tracking row, with its organisation below in Archivo 400.
+- **Prose** (Archivo 400, 1rem, line-height 1.625, max 65ch): Summaries and highlight lists inside an opened row. Prose is never set in mono.
 - **Body / Value** (400, 0.875rem, line-height 1.43, tabular numerals, wdth 100%): Every field value on a label: role, stack, dates, statuses.
 - **Caption** (400, 0.875rem, line-height 1.43, wdth 112.5%, uppercase): The field name to the left of (or above, on mobile) its value. Same size and ink as the value.
 - **Label** (600, 0.875rem, 0.025em tracking, wdth 100%, uppercase): Button text and the status sticker.
@@ -191,6 +194,13 @@ Stickers on the label: hard-edged, inked, and physically lifted.
 
 ### Field Rows
 A definition grid of caption and value in one mono size. Caption column 13rem from sm, stacked on mobile. 1px ink rule between rows, 16px vertical padding, tabular numerals.
+
+### Tracking Rows (accordion)
+A section label's entries read as a parcel's scan history: one row per entry, separated by 1px ink rules under a 1.5px rule beneath the section heading. Built on the reusable `AccordionItem` (src/components/Accordion.tsx).
+- **Collapsed:** From md, a 13rem mono date column (never wrapping), the title and organisation, a right-aligned 9rem mono location column, and a drawn 20px plus icon. On mobile the row stacks as date, then title and organisation, then location, with the icon top-right.
+- **Open:** The plus rotates 45° into an × and the panel opens by animating grid rows from 0fr to 1fr over 300ms on the peel curve. The panel aligns to the title column and holds a summary paragraph, a "Key highlights" caption (Same-Size Caption) and a list with 6px square ink bullets.
+- **Behavior:** Each row is a native button inside a heading, with aria-expanded and aria-controls, and its panel is a labelled region that is `inert` while closed. Rows open independently. Hover tints the row with 4% ink. The focus outline sits 4px inside the row. Reduced motion removes the transitions.
+- **Current roles:** "Present" is plain ink text. Yellow stays reserved for statuses.
 
 ### Tear-off Stub
 The action strip at the bottom of a label, built as a separate paper piece: a 1.5px dashed ink perforation across its top edge, and die-cut notches made by masking 8px half-circles from the label body's bottom corners and the stub's top corners so the ground shows through. 20px padding, buttons right-aligned with a 12px gap.
