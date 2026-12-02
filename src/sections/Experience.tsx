@@ -4,7 +4,7 @@ import { experience } from '../data/experience'
 // Experience reads like a parcel's tracking history: one dated scan row per role.
 export function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="scroll-mt-6">
+    <section id="experience" aria-labelledby="experience-heading" className="scroll-mt-20 xl:scroll-mt-10">
       <div className="w-full max-w-5xl bg-label text-ink drop-shadow-label">
         <h2
           id="experience-heading"

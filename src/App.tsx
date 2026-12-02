@@ -1,12 +1,25 @@
+import { RoutingSlip, TopBar } from './components/SiteNav'
+import { sections } from './data/sections'
+import { useActiveSection } from './hooks/useActiveSection'
 import { About } from './sections/About'
 import { Experience } from './sections/Experience'
 
+const sectionIds = sections.map((s) => s.id)
+
 function App() {
+  const active = useActiveSection(sectionIds)
+
   return (
-    <main className="flex flex-col gap-10 px-4 py-10 md:gap-16 md:px-10">
-      <About />
-      <Experience />
-    </main>
+    <>
+      <TopBar active={active} />
+      <div className="px-4 py-10 md:px-10 xl:grid xl:grid-cols-[minmax(0,64rem)_15rem] xl:items-start xl:justify-center xl:gap-10">
+        <main className="flex flex-col gap-10 md:gap-16">
+          <About />
+          <Experience />
+        </main>
+        <RoutingSlip active={active} />
+      </div>
+    </>
   )
 }
 
