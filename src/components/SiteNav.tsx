@@ -86,7 +86,7 @@ export function TopBar({ active }: NavProps) {
           )
         })}
       </ol>
-      <div className="flex shrink-0 items-center border-l-[1.5px] border-rule px-3">
+      <div className="flex shrink-0 items-center border-l-[1.5px] border-rule px-3 py-1">
         <Button href={profile.resume} external size="sm">
           Resume
         </Button>

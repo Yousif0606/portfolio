@@ -21,7 +21,7 @@ function validate(values: Values): Errors {
 
 const caption = 'font-mono text-sm uppercase [font-stretch:112.5%]'
 const box =
-  'w-full scroll-mt-24 rounded-none border-[1.5px] border-ink bg-label px-3 py-2.5 text-base leading-normal text-ink aria-[invalid=true]:border-[2.5px] xl:scroll-mt-10'
+  'w-full scroll-mt-24 rounded-none border-[1.5px] border-ink bg-label px-3 py-3 text-base leading-normal text-ink aria-[invalid=true]:border-[2.5px] xl:scroll-mt-10'
 
 // Contact form: sends straight to Formspree from the browser. No backend, no database.
 export function ContactForm() {
@@ -110,6 +110,8 @@ export function ContactForm() {
           ref={refs.name}
           type="text"
           autoComplete="name"
+          autoCapitalize="words"
+          enterKeyHint="next"
           value={values.name}
           onChange={(e) => update('name', e.target.value)}
           className={box}
@@ -124,6 +126,10 @@ export function ContactForm() {
           type="email"
           inputMode="email"
           autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="next"
           value={values.email}
           onChange={(e) => update('email', e.target.value)}
           className={box}
@@ -170,7 +176,7 @@ export function ContactForm() {
             </p>
           )}
         </div>
-        <Button type="submit" disabled={status === 'sending'} className="self-end md:self-auto">
+        <Button type="submit" disabled={status === 'sending'} className="w-full sm:w-auto sm:self-end md:self-auto">
           {status === 'sending' ? 'Sending…' : 'Send message'}
         </Button>
       </div>
