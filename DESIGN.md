@@ -211,6 +211,12 @@ The Projects section is a heading-only label followed by one large label per fea
 - **Links:** GitHub and Live demo appear only when the link exists, on a tear-off stub with notches. A lone link is primary. With both, GitHub is secondary and Live demo is primary. A project with no links has no stub.
 - **Placeholder screenshots:** text-only "Screenshot / <name> / Awaiting pickup" images in public/projects/, kept framed only by the ring, so a real screenshot dropped in under the same filename needs no code change.
 
+### Honours Rows
+A section label with static (non-opening) rows on the tracking-row grid. From md: a 13rem mono date column (never wrapping), a 24px gap, then the name (Archivo 700, 1.125rem) over one line joining the organisation and the detail with " · ". On mobile: date, then name, then that line. Rows are separated by 1px rules. An organisation is left out rather than guessed, and the detail line carries the result instead.
+
+### Contact (closing label)
+The page's last label reads as a return address. "Let's talk" is set at the Section heading size, like every other section. Below a 1.5px rule, one field row on the shared 13rem + 24px grid holds an "Email" caption and the address as a `mailto:` link (Archivo 700, clamp(1.25rem, 3vw, 2rem), 2px underline at 0.18em offset that thickens to 3px on hover, wrapping anywhere on narrow screens). A tear-off stub holds secondary LinkedIn and GitHub buttons. Those links come from src/data/profile.ts, the same source as About. There is never a phone number.
+
 ### Navigation (routing slip and top bar)
 The nav lists only built sections (src/data/sections.ts), numbered by position as 01, 02 and so on. The current section comes from `useActiveSection`: the last section whose top has passed 35% down the viewport, or, when the page is scrolled to the bottom, the section whose nav link was just clicked (else the last section). Scrolling by wheel, touch or scroll keys ends the clicked link's say. It is printed in reverse (Thermal Ink fill, Label Stock text) and carries `aria-current="location"`. Yellow is never used for navigation.
 - **Routing slip (xl, 1280px and up):** a 15rem label in a second grid column beside the 64rem content column, sticky at 40px from the top. A "Route" caption sits over a 1.5px rule. Rows are 3rem display-face numbers (900, wdth 72%, 1.875rem) with mono names, separated by 1px rules. A tear-off stub holds a full-width primary Open resume button, so the resume stays one click away after About scrolls off.

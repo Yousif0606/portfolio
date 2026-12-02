@@ -2,8 +2,10 @@ import { RoutingSlip, TopBar } from './components/SiteNav'
 import { sections } from './data/sections'
 import { useActiveSection } from './hooks/useActiveSection'
 import { About } from './sections/About'
+import { Contact } from './sections/Contact'
 import { Education } from './sections/Education'
 import { Experience } from './sections/Experience'
+import { Honours } from './sections/Honours'
 import { Projects } from './sections/Projects'
 
 const sectionIds = sections.map((s) => s.id)
@@ -20,6 +22,8 @@ function App() {
           <Experience />
           <Projects />
           <Education />
+          <Honours />
+          <Contact />
         </main>
         <RoutingSlip active={active} />
       </div>
