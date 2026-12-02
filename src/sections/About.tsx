@@ -9,7 +9,7 @@ export function About() {
   const [first, ...rest] = profile.name.split(' ')
 
   return (
-    <section id="about" aria-labelledby="about-name" className="scroll-mt-6">
+    <section id="about" aria-labelledby="about-name" className="scroll-mt-20 xl:scroll-mt-10">
       <article className="w-full max-w-5xl text-ink drop-shadow-label">
         <div className="bg-label notch-bottom">
           <p className="px-5 pt-6 pb-8 font-display text-[clamp(2.75rem,9vw,6rem)] leading-[0.88] font-black tracking-[-0.02em] text-balance uppercase [font-stretch:72%] [word-spacing:0.08em] md:px-10 md:pt-10 md:pb-10">

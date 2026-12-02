@@ -202,6 +202,12 @@ A section label's entries read as a parcel's scan history: one row per entry, se
 - **Behavior:** Each row is a native button inside a heading, with aria-expanded and aria-controls, and its panel is a labelled region that is `inert` while closed. Rows open independently. Hover tints the row with 4% ink. The focus outline sits 4px inside the row. Reduced motion removes the transitions.
 - **Current roles:** "Present" is plain ink text. Yellow stays reserved for statuses.
 
+### Navigation (routing slip and top bar)
+The nav lists only built sections (src/data/sections.ts), numbered by position as 01, 02 and so on. The current section comes from `useActiveSection`: the last section whose top has passed 35% down the viewport, or the last section when the page is scrolled to the bottom. It is printed in reverse (Thermal Ink fill, Label Stock text) and carries `aria-current="location"`. Yellow is never used for navigation.
+- **Routing slip (xl, 1280px and up):** a 15rem label in a second grid column beside the 64rem content column, sticky at 40px from the top. A "Route" caption sits over a 1.5px rule. Rows are 3rem display-face numbers (900, wdth 72%, 1.875rem) with mono names, separated by 1px rules. A tear-off stub holds a full-width primary Open resume button, so the resume stays one click away after About scrolls off.
+- **Top bar (below xl):** a full-width label strip pinned to the top (z-20, label lift) with swipeable number-and-name items separated by 1px rules and a hidden scrollbar. The current item scrolls itself into view inside the strip. A small primary Resume button (`size="sm"`: 8px by 12px padding, same text size) sits behind a 1.5px rule at the right.
+- **Scrolling:** links are plain `#id` anchors. `html` scrolls smoothly only under `prefers-reduced-motion: no-preference`. Sections carry `scroll-mt-20` (`xl:scroll-mt-10`) so headings land clear of the top bar.
+
 ### Tear-off Stub
 The action strip at the bottom of a label, built as a separate paper piece: a 1.5px dashed ink perforation across its top edge, and die-cut notches made by masking 8px half-circles from the label body's bottom corners and the stub's top corners so the ground shows through. 20px padding, buttons right-aligned with a 12px gap.
 
