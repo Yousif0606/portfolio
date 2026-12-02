@@ -1,7 +1,8 @@
 import { Button } from '../components/Button'
+import { ContactForm } from '../components/ContactForm'
 import { profile } from '../data/profile'
 
-// The closing label: a return address. Email opens the visitor's mail app; socials match About.
+// The closing label: a return address. Email opens the visitor's mail app, the form sends via Formspree; socials match About.
 export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-20 xl:scroll-mt-10">
@@ -25,6 +26,8 @@ export function Contact() {
               </a>
             </dd>
           </dl>
+
+          <ContactForm />
         </div>
 
         <div className="flex flex-wrap justify-end gap-3 border-t-[1.5px] border-dashed border-rule bg-label px-5 py-5 notch-top md:px-10">

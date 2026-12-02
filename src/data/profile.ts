@@ -6,6 +6,8 @@ export type Profile = {
   intro: string
   role: string
   email: string
+  // Formspree form that delivers Contact form messages to the email above.
+  formEndpoint: string
   status: string
   photo: string
   resume: string
@@ -21,6 +23,7 @@ export const profile: Profile = {
   role: 'Software developer · CS & AI student, University of Alberta',
   status: 'Open to SWE internships',
   email: 'yousif.alanbaki06@gmail.com',
+  formEndpoint: 'https://formspree.io/f/xwlogzvv',
   // Placeholder image; replace public/profile.jpg with the real photo (square crop works best).
   photo: '/profile.jpg',
   // Placeholder PDF; replace public/resume.pdf with the real one (no phone number).
