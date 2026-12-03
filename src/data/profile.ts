@@ -24,7 +24,7 @@ export const profile: Profile = {
   status: 'Open to SWE internships',
   email: 'yousif.alanbaki06@gmail.com',
   formEndpoint: 'https://formspree.io/f/xwlogzvv',
-  // Placeholder image; replace public/profile.jpg with the real photo (square crop works best).
+  // Portrait photo, cropped to a square in About.tsx with the crop biased toward the top to keep the face in view.
   photo: '/profile.jpg',
   // Placeholder PDF; replace public/resume.pdf with the real one (no phone number).
   resume: '/resume.pdf',

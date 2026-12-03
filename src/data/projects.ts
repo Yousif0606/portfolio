@@ -14,8 +14,10 @@ export type Project = {
   completed?: string
   stack?: string[]
   description: string
-  // Path under public/. Placeholders for now; replace the files, keep the names.
+  // Path under public/. Wide 16:10 screenshots (1600x1000) fill the frame.
   image?: string
+  // 'contain' shows a tall image (e.g. a phone screen) whole and centered in the 16:10 frame instead of cropping it.
+  imageFit?: 'cover' | 'contain'
   featured: boolean
   github?: string
   demo?: string
@@ -44,7 +46,9 @@ export const projects: Project[] = [
     description:
       "Built real-time chat between campers and campsite owners (one private chat per booking), owner notifications for lottery waitlists with duplicate-send protection, and QR codes that deep-link into a campsite using ZXing. MVVM with unit-tested ViewModels and repositories. Reviewed teammates' PRs and caught a crash bug before merge.",
     image: '/projects/campsite-reservation.png',
+    imageFit: 'contain',
     featured: true,
+    github: 'https://github.com/cmput301-gambit/Gambit-events',
   },
   {
     id: 'static-site-generator',
@@ -58,5 +62,30 @@ export const projects: Project[] = [
     image: '/projects/static-site-generator.png',
     featured: true,
     github: 'https://github.com/Yousif0606/Static-Blog',
+  },
+  // Not featured: shown in the compact list under the cards. Add more here; no component changes needed.
+  {
+    id: 'lifts-tracker',
+    title: 'Lifts-Tracker',
+    category: 'Python CLI tool',
+    status: 'completed',
+    completed: 'Aug 2026',
+    stack: ['Python', 'unittest'],
+    description:
+      'Tracks progressive overload: log weight, reps and sets per day of a workout split, see % progress from your starting weight. Saves to JSON between runs, unit tested.',
+    featured: false,
+    github: 'https://github.com/Yousif0606/Lifts-Tracker',
+  },
+  {
+    id: 'godot-coin-platformer',
+    title: 'Godot Coin Platformer',
+    category: 'Game',
+    context: 'GDDC Game Development Workshop',
+    status: 'completed',
+    completed: 'Sep 2024',
+    stack: ['Godot'],
+    description: 'Platformer where you collect every coin to win, with desktop and mobile controls.',
+    featured: false,
+    github: 'https://github.com/Yousif0606/Godot-Work-shop',
   },
 ]

@@ -23,7 +23,7 @@ export function About() {
                 alt={`Photo of ${profile.name}`}
                 width={160}
                 height={160}
-                className="size-28 object-cover sm:size-40"
+                className="size-28 object-cover object-[50%_15%] sm:size-40"
               />
             </div>
 
