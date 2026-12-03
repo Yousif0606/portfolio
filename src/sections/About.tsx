@@ -4,7 +4,7 @@ import { profile } from '../data/profile'
 const caption = 'uppercase [font-stretch:112.5%]'
 const row = 'border-t border-rule px-5 py-4 md:px-10'
 
-// The main label: intro line in display type, then the profile block, then the tear-off stub.
+// The main label: headline in display type with a short summary, then the profile block, then the tear-off stub.
 export function About() {
   const [first, ...rest] = profile.name.split(' ')
 
@@ -12,9 +12,12 @@ export function About() {
     <section id="about" aria-labelledby="about-name" className="scroll-mt-20 xl:scroll-mt-10">
       <article className="w-full max-w-5xl text-ink drop-shadow-label">
         <div className="bg-label notch-bottom">
-          <p className="px-5 pt-6 pb-8 font-display text-[clamp(2.75rem,9vw,6rem)] leading-[0.88] font-black tracking-[-0.02em] text-balance uppercase [font-stretch:72%] [word-spacing:0.08em] md:px-10 md:pt-10 md:pb-10">
-            {profile.intro}
-          </p>
+          <div className="px-5 pt-6 pb-8 md:px-10 md:pt-10 md:pb-10">
+            <p className="font-display text-[clamp(2.5rem,6vw,4rem)] leading-[0.88] font-black tracking-[-0.02em] text-balance uppercase [font-stretch:72%] [word-spacing:0.08em]">
+              {profile.headline}
+            </p>
+            <p className="mt-5 max-w-[52ch] text-lg leading-relaxed text-pretty md:mt-6">{profile.summary}</p>
+          </div>
 
           <div className="grid border-t-[1.5px] border-rule sm:grid-cols-[auto_1fr]">
             <div className="px-5 pt-5 sm:border-r sm:border-rule sm:p-6 md:p-10">
