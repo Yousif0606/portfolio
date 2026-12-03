@@ -67,9 +67,17 @@ function GoldCursor() {
     let frame = 0
     let started = false
     let inText = false
+    let lastOver: Element | null = null
+    // The canvas area painted last frame. Only this gets cleared, never the whole screen.
+    const dirty = { x: 0, y: 0, w: 0, h: 0 }
+    const PAD = TRAIL_SIZE + 2
 
+    // Centring on the pointer is a static -translate-1/2 class, so each frame only sets the position.
     const place = (el: HTMLElement, x: number, y: number) => {
-      el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`
+      el.style.transform = `translate3d(${x}px, ${y}px, 0)`
+    }
+    const setAttr = (name: string, on: boolean) => {
+      if (wrap.hasAttribute(name) !== on) wrap.toggleAttribute(name, on)
     }
 
     // Match the canvas to the screen, sharp on high-density displays.
@@ -87,7 +95,21 @@ function GoldCursor() {
       place(ring, ringPos.x, ringPos.y)
 
       while (particles.length && now - particles[0].born > TRAIL_LIFE) particles.shift()
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight)
+      if (dirty.w) ctx.clearRect(dirty.x, dirty.y, dirty.w, dirty.h)
+      dirty.w = 0
+      if (particles.length) {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
+        for (const p of particles) {
+          minX = Math.min(minX, p.x)
+          minY = Math.min(minY, p.y)
+          maxX = Math.max(maxX, p.x)
+          maxY = Math.max(maxY, p.y)
+        }
+        dirty.x = Math.floor(minX - PAD)
+        dirty.y = Math.floor(minY - PAD)
+        dirty.w = Math.ceil(maxX - minX + PAD * 2)
+        dirty.h = Math.ceil(maxY - minY + PAD * 2)
+      }
       ctx.fillStyle = gold
       for (const p of particles) {
         const t = (now - p.born) / TRAIL_LIFE
@@ -105,7 +127,7 @@ function GoldCursor() {
 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') {
-        wrap.toggleAttribute('data-hidden', true)
+        setAttr('data-hidden', true)
         return
       }
       target.x = e.clientX
@@ -118,10 +140,14 @@ function GoldCursor() {
       }
       place(dot, target.x, target.y)
 
+      // Only look up what's under the pointer when that element changes, not on every move.
       const over = e.target instanceof Element ? e.target : null
-      inText = Boolean(over?.closest(TEXT_FIELD))
-      wrap.toggleAttribute('data-hidden', inText)
-      wrap.toggleAttribute('data-grow', Boolean(over?.closest(CLICKABLE)))
+      if (over !== lastOver) {
+        lastOver = over
+        inText = Boolean(over?.closest(TEXT_FIELD))
+        setAttr('data-grow', Boolean(over?.closest(CLICKABLE)))
+      }
+      setAttr('data-hidden', inText)
 
       if (!inText && Math.hypot(target.x - lastDrop.x, target.y - lastDrop.y) >= TRAIL_SPACING) {
         particles.push({ x: target.x, y: target.y, born: performance.now() })
@@ -132,9 +158,9 @@ function GoldCursor() {
       if (!frame) frame = requestAnimationFrame(tick)
     }
 
-    const onDown = () => wrap.toggleAttribute('data-pressed', true)
-    const onUp = () => wrap.toggleAttribute('data-pressed', false)
-    const onLeave = () => wrap.toggleAttribute('data-hidden', true)
+    const onDown = () => setAttr('data-pressed', true)
+    const onUp = () => setAttr('data-pressed', false)
+    const onLeave = () => setAttr('data-hidden', true)
 
     window.addEventListener('pointermove', onMove, { passive: true })
     window.addEventListener('pointerdown', onDown)
@@ -158,9 +184,9 @@ function GoldCursor() {
       <canvas ref={canvasRef} className="absolute inset-0 size-full" />
       <div
         ref={ringRef}
-        className="absolute top-0 left-0 size-7 rounded-full border-[1.5px] border-cursor/55 shadow-[0_0_10px_color-mix(in_oklab,var(--color-cursor)_35%,transparent)] transition-[width,height,border-color,box-shadow,scale] duration-200 ease-peel group-data-grow:size-11 group-data-grow:border-cursor/30 group-data-grow:shadow-[0_0_14px_color-mix(in_oklab,var(--color-cursor)_20%,transparent)] group-data-pressed:scale-90"
+        className="absolute top-0 left-0 size-7 -translate-1/2 rounded-full border-[1.5px] border-cursor/55 shadow-[0_0_10px_color-mix(in_oklab,var(--color-cursor)_35%,transparent)] transition-[width,height,border-color,box-shadow,scale] duration-200 ease-peel group-data-grow:size-11 group-data-grow:border-cursor/30 group-data-grow:shadow-[0_0_14px_color-mix(in_oklab,var(--color-cursor)_20%,transparent)] group-data-pressed:scale-90"
       />
-      <div ref={dotRef} className="absolute top-0 left-0 size-1.5 rounded-full bg-cursor" />
+      <div ref={dotRef} className="absolute top-0 left-0 size-1.5 -translate-1/2 rounded-full bg-cursor" />
     </div>
   )
 }

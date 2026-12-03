@@ -40,3 +40,4 @@ CI (`.github/workflows/ci.yml`) runs lint, tests and build on every PR. Vercel b
 - Plan first and wait for my OK before editing files or running installs.
 - One issue per branch. Never commit, push or open PRs unless I ask.
 - Keep changes small.
+- Never add Co-Authored-By trailers or "Generated with Claude Code" lines to commits or PRs.

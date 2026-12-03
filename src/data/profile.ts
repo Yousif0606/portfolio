@@ -2,8 +2,10 @@
 
 export type Profile = {
   name: string
-  // Shown huge at the top of the page. Placeholder until the real copy is ready.
-  intro: string
+  // Display-type line at the top of the page.
+  headline: string
+  // One or two sentences under the headline, in body type.
+  summary: string
   role: string
   email: string
   // Formspree form that delivers Contact form messages to the email above.
@@ -19,7 +21,9 @@ export type Profile = {
 
 export const profile: Profile = {
   name: 'Yousif Al-Anbaki',
-  intro: 'Placeholder intro line, real copy coming soon',
+  headline: 'I build software that ships.',
+  summary:
+    'CS & AI student at the University of Alberta. I build full-stack apps and AI tools, from FastAPI backends to React frontends, and I sweat the details.',
   role: 'Software developer · CS & AI student, University of Alberta',
   status: 'Open to SWE internships',
   email: 'yousif.alanbaki06@gmail.com',

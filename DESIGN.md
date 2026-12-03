@@ -124,7 +124,7 @@ A cardboard-and-paper palette: warm kraft ground, near-white label stock, flat b
 **Character:** A courier service code against a thermal printer's field grid. The condensed heavy grotesque shouts one thing per label; the mono records everything else on a single shared character grid.
 
 ### Hierarchy
-- **Display** (900, clamp(2.75rem, 9vw, 6rem), line-height 0.88, -0.02em, wdth 72%, uppercase, word-spacing 0.08em, balanced): The intro line at the top of the main label; later, section codes. Never the name. Wrap long compound names as one unit (no break inside "Al-Anbaki").
+- **Display** (900, clamp(2.5rem, 6vw, 4rem), line-height 0.88, -0.02em, wdth 72%, uppercase, word-spacing 0.08em, balanced): The headline at the top of the main label, with a one- or two-sentence summary under it in Prose at 1.125rem (max 52ch); later, section codes. Never the name. Wrap long compound names as one unit (no break inside "Al-Anbaki").
 - **Name** (900, clamp(1.75rem, 4vw, 2.5rem), line-height 1, -0.01em, wdth 72%, uppercase): The page h1, in the profile block beside the photo. Smaller than the intro line by design.
 - **Section heading** (900, clamp(2.25rem, 5vw, 3.5rem), line-height 0.9, -0.02em, wdth 72%, uppercase): The h2 that opens each section label (e.g. Experience). Bigger than the name, smaller than the intro line.
 - **Row title** (Archivo 700, 1.125rem, snug): A role or item title in a tracking row, with its organisation below in Archivo 400.
