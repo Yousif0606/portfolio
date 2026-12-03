@@ -14,8 +14,10 @@ export type Project = {
   completed?: string
   stack?: string[]
   description: string
-  // Path under public/. Placeholders for now; replace the files, keep the names.
+  // Path under public/. Wide 16:10 screenshots (1600x1000) fill the frame.
   image?: string
+  // 'contain' shows a tall image (e.g. a phone screen) whole and centered in the 16:10 frame instead of cropping it.
+  imageFit?: 'cover' | 'contain'
   featured: boolean
   github?: string
   demo?: string
@@ -44,6 +46,7 @@ export const projects: Project[] = [
     description:
       "Built real-time chat between campers and campsite owners (one private chat per booking), owner notifications for lottery waitlists with duplicate-send protection, and QR codes that deep-link into a campsite using ZXing. MVVM with unit-tested ViewModels and repositories. Reviewed teammates' PRs and caught a crash bug before merge.",
     image: '/projects/campsite-reservation.png',
+    imageFit: 'contain',
     featured: true,
   },
   {

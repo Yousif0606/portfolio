@@ -36,7 +36,17 @@ function ProjectLabel({ project, number }: { project: Project; number: string })
     <article aria-labelledby={titleId} className="text-ink drop-shadow-label">
       <div className={`grid bg-label lg:grid-cols-2 ${hasLinks ? 'notch-bottom' : ''}`}>
         <div className="border-b border-rule p-5 md:p-8 lg:border-r lg:border-b-0">
-          {project.image ? (
+          {project.image && project.imageFit === 'contain' ? (
+            // Tall screenshot: keep the 16:10 frame, sit the whole image in the middle of it on the label background.
+            <div className="flex aspect-[16/10] w-full items-center justify-center p-3 ring-1 ring-rule sm:p-4">
+              <img
+                src={project.image}
+                alt={`Screenshot of ${project.title}`}
+                loading="lazy"
+                className="h-full w-auto max-w-full object-contain ring-1 ring-rule"
+              />
+            </div>
+          ) : project.image ? (
             <img
               src={project.image}
               alt={`Screenshot of ${project.title}`}
