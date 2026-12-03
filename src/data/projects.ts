@@ -76,4 +76,16 @@ export const projects: Project[] = [
     featured: false,
     github: 'https://github.com/Yousif0606/Lifts-Tracker',
   },
+  {
+    id: 'godot-coin-platformer',
+    title: 'Godot Coin Platformer',
+    category: 'Game',
+    context: 'GDDC Game Development Workshop',
+    status: 'completed',
+    completed: 'Sep 2024',
+    stack: ['Godot'],
+    description: 'Platformer where you collect every coin to win, with desktop and mobile controls.',
+    featured: false,
+    github: 'https://github.com/Yousif0606/Godot-Work-shop',
+  },
 ]

@@ -147,8 +147,9 @@ function MoreProjects({ projects }: { projects: Project[] }) {
               <h4 className="text-lg leading-snug font-bold">{project.title}</h4>
               <p className="mt-1 max-w-[65ch] leading-relaxed">{project.description}</p>
               <p className="mt-3 font-mono text-sm">
-                {[project.category, ...(project.stack ?? [])].join(' · ')}
+                {[project.category, project.context].filter(Boolean).join(' · ')}
               </p>
+              {project.stack && <p className="font-mono text-sm">{project.stack.join(' · ')}</p>}
               <p className="font-mono text-sm">{statusText(project)}</p>
             </div>
             {(project.github || project.demo) && (
