@@ -48,6 +48,7 @@ export const projects: Project[] = [
     image: '/projects/campsite-reservation.png',
     imageFit: 'contain',
     featured: true,
+    github: 'https://github.com/cmput301-gambit/Gambit-events',
   },
   {
     id: 'static-site-generator',
@@ -61,5 +62,18 @@ export const projects: Project[] = [
     image: '/projects/static-site-generator.png',
     featured: true,
     github: 'https://github.com/Yousif0606/Static-Blog',
+  },
+  // Not featured: shown in the compact list under the cards. Add more here; no component changes needed.
+  {
+    id: 'lifts-tracker',
+    title: 'Lifts-Tracker',
+    category: 'Python CLI tool',
+    status: 'completed',
+    completed: 'Aug 2026',
+    stack: ['Python', 'unittest'],
+    description:
+      'Tracks progressive overload: log weight, reps and sets per day of a workout split, see % progress from your starting weight. Saves to JSON between runs, unit tested.',
+    featured: false,
+    github: 'https://github.com/Yousif0606/Lifts-Tracker',
   },
 ]

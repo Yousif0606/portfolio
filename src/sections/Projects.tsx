@@ -3,10 +3,17 @@ import { Button } from '../components/Button'
 import { projects, type Project } from '../data/projects'
 
 const featured = projects.filter((p) => p.featured).slice(0, 3)
+// Everything without a large card, in data-file order.
+const more = projects.filter((p) => !featured.includes(p))
 
 const caption = 'uppercase [font-stretch:112.5%]'
 
-// Projects: a heading label, then each featured project as a large parcel label.
+function statusText(project: Project) {
+  if (project.status === 'in-progress') return 'In progress'
+  return `Completed${project.completed ? ` · ${project.completed}` : ''}`
+}
+
+// Projects: a heading label, each featured project as a large parcel label, then a compact list of the rest.
 export function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="scroll-mt-20 xl:scroll-mt-10">
@@ -23,6 +30,8 @@ export function Projects() {
         {featured.map((project, i) => (
           <ProjectLabel key={project.id} project={project} number={String(i + 1).padStart(2, '0')} />
         ))}
+
+        {more.length > 0 && <MoreProjects projects={more} />}
       </div>
     </section>
   )
@@ -92,7 +101,7 @@ function ProjectLabel({ project, number }: { project: Project; number: string })
                     In progress
                   </span>
                 ) : (
-                  `Completed${project.completed ? ` · ${project.completed}` : ''}`
+                  statusText(project)
                 )
               }
             />
@@ -114,6 +123,51 @@ function ProjectLabel({ project, number }: { project: Project; number: string })
           )}
         </div>
       )}
+    </article>
+  )
+}
+
+// One label holding a row per smaller project: title, short description, stack in mono, links only when they exist.
+function MoreProjects({ projects }: { projects: Project[] }) {
+  return (
+    <article aria-labelledby="more-projects-heading" className="bg-label text-ink drop-shadow-label">
+      <h3
+        id="more-projects-heading"
+        className="px-5 pt-6 pb-5 font-display text-[clamp(1.75rem,3.2vw,2.25rem)] leading-[0.95] font-black tracking-[-0.01em] uppercase [font-stretch:72%] md:px-8 md:pt-8"
+      >
+        More projects
+      </h3>
+      <ul className="border-t-[1.5px] border-rule">
+        {projects.map((project) => (
+          <li
+            key={project.id}
+            className="grid gap-4 border-t border-rule px-5 py-5 first:border-t-0 md:grid-cols-[1fr_auto] md:items-start md:gap-8 md:px-8"
+          >
+            <div>
+              <h4 className="text-lg leading-snug font-bold">{project.title}</h4>
+              <p className="mt-1 max-w-[65ch] leading-relaxed">{project.description}</p>
+              <p className="mt-3 font-mono text-sm">
+                {[project.category, ...(project.stack ?? [])].join(' · ')}
+              </p>
+              <p className="font-mono text-sm">{statusText(project)}</p>
+            </div>
+            {(project.github || project.demo) && (
+              <div className="flex flex-wrap gap-3">
+                {project.github && (
+                  <Button variant="secondary" size="sm" href={project.github} external aria-label={`${project.title} on GitHub`}>
+                    GitHub
+                  </Button>
+                )}
+                {project.demo && (
+                  <Button size="sm" href={project.demo} external aria-label={`${project.title} live demo`}>
+                    Live demo
+                  </Button>
+                )}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
     </article>
   )
 }
